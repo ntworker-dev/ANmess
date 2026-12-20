@@ -1,0 +1,29 @@
+import uuid
+
+from models import User
+from schemas import UserRead
+from sqlmodel import Session, select
+
+
+def is_online(user_id: str):
+    return True
+    # TODO: дописать метод проверки статуса онлайна
+
+
+def user_read(user: User) -> UserRead:
+    return UserRead(
+        id=user.id,
+        name=user.name,
+        is_system=user.is_system,
+        is_online=is_online(user.id),
+    )
+
+
+def create_user(session: Session) -> User:
+    user = User(
+        id=str(uuid.uuid4()),
+        name="Облачный енот",
+    )
+
+    session.add(user)
+    # TODO: продолжить с этого места
